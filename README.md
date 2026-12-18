@@ -57,7 +57,8 @@ O banco de produção foi criado com `prisma db push`, sem histórico de migrati
 ```bash
 # com DATABASE_URL apontando para PRODUÇÃO (ex.: railway run, ou a URL pública do Postgres)
 npx prisma migrate diff --from-url "$DATABASE_URL" --to-schema-datamodel prisma/schema.prisma --script
-# ^ deve sair vazio: prova que o banco bate com o schema. Se mostrar SQL, PARE e revise antes de seguir.
+# ^ deve imprimir só "-- This is an empty migration.": prova que o banco bate com o schema.
+#   Se mostrar qualquer SQL, PARE e revise antes de seguir.
 npx prisma migrate resolve --applied 0_init
 ```
 

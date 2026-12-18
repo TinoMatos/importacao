@@ -14,9 +14,9 @@ while [ "$i" -le "$TENTATIVAS" ]; do
     # exec: o node vira o processo principal e recebe o SIGTERM do Railway direto.
     exec node server.js
   fi
-  echo "migrate deploy falhou (tentativa $i/$TENTATIVAS); nova tentativa em 5s..."
+  echo "migrate deploy falhou (tentativa $i/$TENTATIVAS)."
   i=$((i + 1))
-  sleep 5
+  [ "$i" -le "$TENTATIVAS" ] && sleep 5
 done
 
 echo "ERRO: banco nao respondeu ou migration falhou apos $TENTATIVAS tentativas. Abortando o start."
