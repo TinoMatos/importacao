@@ -9,9 +9,12 @@ const { PrismaClient } = require('@prisma/client');
 const prisma = new PrismaClient();
 const app = express();
 const PORT = process.env.PORT || 3000;
-const JWT_SECRET = process.env.JWT_SECRET || 'change-me-in-prod';
+// Sem valores padrao: um segredo/senha escrito no codigo vale para qualquer um que leia o repo.
+// Sem JWT_SECRET, gera um aleatorio a cada start (ninguem consegue forjar token; logins caem ao reiniciar).
+const JWT_SECRET = process.env.JWT_SECRET || require('crypto').randomBytes(48).toString('hex');
+if (!process.env.JWT_SECRET) console.warn('AVISO: JWT_SECRET nao definido; usando segredo temporario. Defina no Railway.');
 const ADMIN_USER = process.env.ADMIN_USER || 'admin';
-const ADMIN_PASS = process.env.ADMIN_PASS || 'eilzo5050';
+const ADMIN_PASS = process.env.ADMIN_PASS;
 
 app.use(cors());
 app.use(express.json());
@@ -20,6 +23,10 @@ app.use(express.static(path.join(__dirname, 'public')));
 async function ensureAdmin() {
   const exists = await prisma.user.findUnique({ where: { username: ADMIN_USER } });
   if (!exists) {
+    if (!ADMIN_PASS) {
+      console.warn('AVISO: ADMIN_PASS nao definido; admin NAO foi criado. Defina ADMIN_PASS e reinicie.');
+      return;
+    }
     const hash = await bcrypt.hash(ADMIN_PASS, 10);
     await prisma.user.create({ data: { username: ADMIN_USER, password: hash } });
     console.log(`Admin user created: ${ADMIN_USER}`);
