@@ -17,7 +17,7 @@ npx prisma migrate dev --name init
 npm start
 ```
 
-Abrir http://localhost:3000 — login `admin` / `eilzo5050`.
+Abrir http://localhost:3000 — login com o `ADMIN_USER`/`ADMIN_PASS` que voce definiu no `.env`.
 
 ## Deploy no Railway
 
@@ -27,7 +27,7 @@ Abrir http://localhost:3000 — login `admin` / `eilzo5050`.
    - `DATABASE_URL` → copie do Postgres do Railway (variável `DATABASE_URL`).
    - `JWT_SECRET` → qualquer string longa aleatória.
    - `ADMIN_USER` = `admin`
-   - `ADMIN_PASS` = `eilzo5050`
+   - `ADMIN_PASS` = uma senha forte (sem ela o admin nao e criado).
 4. O `railway.json` já roda `prisma migrate deploy` e sobe o servidor.
 5. Ative o domínio público e acesse.
 
