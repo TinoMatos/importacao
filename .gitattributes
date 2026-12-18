@@ -1,0 +1,5 @@
+* text=auto
+# LF fixo: o .sh roda no Linux do Railway e o checksum das migrations do Prisma
+# muda se o arquivo virar CRLF num checkout Windows.
+*.sh text eol=lf
+prisma/migrations/** text eol=lf
